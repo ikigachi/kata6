@@ -1,23 +1,31 @@
 package software.ulpgc.katas;
 
-import software.ulpgc.katas.architecture.Person;
-import software.ulpgc.katas.architecture.PersonStore;
-import software.ulpgc.katas.infrastructure.MySqlPersonStore;
-import software.ulpgc.katas.infrastructure.RandomPersonStore;
+import software.ulpgc.katas.architecture.Movie;
+import software.ulpgc.katas.architecture.MovieStore;
+import software.ulpgc.katas.infrastructure.InMemoryMovieStore;
+import software.ulpgc.katas.infrastructure.SqliteMovieStore;
 
+import java.io.File;
 import java.io.IOException;
-import java.sql.*;
+import java.sql.SQLException;
 
 public class Main {
-    static void main() throws SQLException, IOException {
-        try (PersonStore source = new RandomPersonStore(3);
-             PersonStore target = new MySqlPersonStore("//localhost:3306/people", "user",
-                     java.util.Objects.requireNonNull(System.getenv("MYSQL_PASSWORD"), "Configura MYSQL_PASSWORD"))) {
-            target.add(source.loadAll());
-            for (Person person : target.loadAll()) {
-                System.out.println(person);
-            }
-        };
-    }
+    public static void main(String[] args) {
+        boolean useMemory = args.length == 1 && args[0].equals("--memory");
+        if (args.length > 0 && !useMemory) {
+            System.err.println("Usa Main sin argumentos para SQLite o con --memory para la lista en memoria.");
+            System.exit(2);
+        }
 
+        try (MovieStore store = useMemory
+                ? new InMemoryMovieStore()
+                : SqliteMovieStore.createWith(new File("db/sqlite/movies.db"))) {
+            for (Movie movie : store.loadAll()) {
+                System.out.println(movie);
+            }
+        } catch (IOException | SQLException | IllegalStateException e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
+    }
 }
