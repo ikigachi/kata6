@@ -20,9 +20,6 @@ public class MySqlPersonStore implements PersonStore {
             """;
 
     private final Connection connection;
- implements PersonStore {
-        private static final String UPSERT_SQL = """
-            INSERT
     public MySqlPersonStore(String url, String user, String password) throws SQLException {
         this.connection = DriverManager.getConnection("jdbc:mysql:" + url, user, password);
         this.connection.setAutoCommit(true);
