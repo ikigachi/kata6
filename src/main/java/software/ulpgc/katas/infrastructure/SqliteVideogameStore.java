@@ -26,7 +26,7 @@ public class SqliteVideogameStore implements VideogameStore {
 
     public static VideogameStore createWith(File file) throws SQLException, FileNotFoundException {
         if (!file.isFile()) {
-            throw new FileNotFoundException("No se encuentra la base SQLite en " + file.getPath());
+            throw new FileNotFoundException("SQLite database not found at " + file.getPath());
         }
         String url = "jdbc:sqlite:" + file.toURI().toASCIIString() + "?mode=ro";
         return new SqliteVideogameStore(DriverManager.getConnection(url));
@@ -48,7 +48,7 @@ public class SqliteVideogameStore implements VideogameStore {
                 return videogames;
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron leer los videojuegos (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not load videogames (" + e.getMessage() + ")", e);
         }
     }
 
@@ -61,7 +61,7 @@ public class SqliteVideogameStore implements VideogameStore {
         try {
             connection.close();
         } catch (SQLException e) {
-            throw new IOException("No se pudo cerrar la base SQLite (" + e.getMessage() + ")", e);
+            throw new IOException("Could not close the SQLite database (" + e.getMessage() + ")", e);
         }
     }
 }

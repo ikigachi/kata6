@@ -15,7 +15,7 @@ public class Main {
         boolean useMemory = args.length > 0 && args[0].equals("--memory");
         int yearIndex = useMemory ? 1 : 0;
         if (args.length > yearIndex + 1) {
-            System.err.println("Uso: Main [--memory] [año]");
+            System.err.println("Usage: Main [--memory] [year]");
             System.exit(2);
             return;
         }
@@ -27,14 +27,14 @@ public class Main {
                     : SqliteVideogameStore.createWith(new File("db/sqlite/videogames.db"))) {
                 List<Videogame> videogames = store.loadFromYear(year);
                 if (videogames.isEmpty()) {
-                    System.out.println("No se encontraron videojuegos desde " + year);
+                    System.out.println("No videogames released in or after " + year + " were found.");
                 }
                 for (Videogame videogame : videogames) {
                     System.out.println(videogame);
                 }
             }
         } catch (NumberFormatException e) {
-            System.err.println("El año debe ser un número entero.");
+            System.err.println("The year must be an integer.");
             System.exit(2);
         } catch (IOException | SQLException | IllegalStateException e) {
             System.err.println(e.getMessage());
