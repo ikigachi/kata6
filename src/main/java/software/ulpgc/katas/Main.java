@@ -1,23 +1,44 @@
 package software.ulpgc.katas;
 
-import software.ulpgc.katas.architecture.Person;
-import software.ulpgc.katas.architecture.PersonStore;
-import software.ulpgc.katas.infrastructure.MySqlPersonStore;
-import software.ulpgc.katas.infrastructure.RandomPersonStore;
+import software.ulpgc.katas.architecture.Videogame;
+import software.ulpgc.katas.architecture.VideogameStore;
+import software.ulpgc.katas.infrastructure.InMemoryVideogameStore;
+import software.ulpgc.katas.infrastructure.SqliteVideogameStore;
 
+import java.io.File;
 import java.io.IOException;
-import java.sql.*;
+import java.sql.SQLException;
+import java.util.List;
 
 public class Main {
-    static void main() throws SQLException, IOException {
-        try (PersonStore source = new RandomPersonStore(3);
-             PersonStore target = new MySqlPersonStore("//localhost:3306/people", "user",
-                     java.util.Objects.requireNonNull(System.getenv("MYSQL_PASSWORD"), "Configura MYSQL_PASSWORD"))) {
-            target.add(source.loadAll());
-            for (Person person : target.loadAll()) {
-                System.out.println(person);
-            }
-        };
-    }
+    public static void main(String[] args) {
+        boolean useMemory = args.length > 0 && args[0].equals("--memory");
+        int yearIndex = useMemory ? 1 : 0;
+        if (args.length > yearIndex + 1) {
+            System.err.println("Uso: Main [--memory] [año]");
+            System.exit(2);
+            return;
+        }
 
+        try {
+            int year = args.length == yearIndex ? 2010 : Integer.parseInt(args[yearIndex]);
+            try (VideogameStore store = useMemory
+                    ? new InMemoryVideogameStore()
+                    : SqliteVideogameStore.createWith(new File("db/sqlite/videogames.db"))) {
+                List<Videogame> videogames = store.loadFromYear(year);
+                if (videogames.isEmpty()) {
+                    System.out.println("No se encontraron videojuegos desde " + year);
+                }
+                for (Videogame videogame : videogames) {
+                    System.out.println(videogame);
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.err.println("El año debe ser un número entero.");
+            System.exit(2);
+        } catch (IOException | SQLException | IllegalStateException e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
+    }
 }

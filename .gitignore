@@ -37,3 +37,7 @@ build/
 
 # Local environment
 .env
+
+### SQLite ###
+/db/sqlite/videogames.db
+/db/sqlite/videogames.db-*
