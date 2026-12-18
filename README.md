@@ -146,10 +146,10 @@ The following checks were run from clean copies of all three branches using JDK 
 | --- | --- | --- |
 | `main` | All movies | Five records in alphabetical order, from *Arrival* to *The Matrix*. |
 | `book-version` | ID `3` | `Book[id=3, name=1984, year=1949]` |
-| `book-version` | ID `999` | `No se encontró un libro con ID 999` |
+| `book-version` | ID `999` | `No book found with ID 999` |
 | `videogame-version` | Year `2010` | *Portal 2* (2011), *The Legend of Zelda: Breath of the Wild* (2017) and *Hades* (2020). |
 | `videogame-version` | Year `2011` | The same three games, including *Portal 2* at the cutoff. |
-| `videogame-version` | Year `2030` | `No se encontraron videojuegos desde 2030` |
+| `videogame-version` | Year `2030` | `No videogames released in or after 2030 were found.` |
 
 ### Missing database
 
@@ -167,12 +167,12 @@ mvn -q clean compile
 )
 ```
 
-The command exits with status `1` and the subshell restores the file on exit. Each branch reported the missing file before opening a connection.
+The command exits with status `1` and the subshell restores the file on exit. Each branch reports the path of its missing SQLite database before attempting to open a connection.
 
 ```text
-No se encuentra la base SQLite en db/sqlite/movies.db
-No se encuentra la base SQLite en db/sqlite/books.db
-No se encuentra la base SQLite en db/sqlite/videogames.db
+SQLite database not found at db/sqlite/movies.db
+SQLite database not found at db/sqlite/books.db
+SQLite database not found at db/sqlite/videogames.db
 ```
 
 ## Explanatory video

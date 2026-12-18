@@ -20,7 +20,7 @@ public class SqliteMovieStore implements MovieStore {
 
     public static MovieStore createWith(File file) throws SQLException, FileNotFoundException {
         if (!file.isFile()) {
-            throw new FileNotFoundException("No se encuentra la base SQLite en " + file.getPath());
+            throw new FileNotFoundException("SQLite database not found at " + file.getPath());
         }
         return new SqliteMovieStore(file);
     }
@@ -38,7 +38,7 @@ public class SqliteMovieStore implements MovieStore {
                 return cursor.next() ? Optional.of(movieFrom(cursor)) : Optional.empty();
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo leer la película " + id + " (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not load movie " + id + " (" + e.getMessage() + ")", e);
         }
     }
 
@@ -53,7 +53,7 @@ public class SqliteMovieStore implements MovieStore {
             }
             return movies;
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron leer las películas (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not load movies (" + e.getMessage() + ")", e);
         }
     }
 
@@ -66,7 +66,7 @@ public class SqliteMovieStore implements MovieStore {
         try {
             connection.close();
         } catch (SQLException e) {
-            throw new IOException("No se pudo cerrar la base SQLite (" + e.getMessage() + ")", e);
+            throw new IOException("Could not close the SQLite database (" + e.getMessage() + ")", e);
         }
     }
 }

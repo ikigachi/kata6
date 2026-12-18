@@ -13,7 +13,7 @@ public class Main {
     public static void main(String[] args) {
         boolean useMemory = args.length == 1 && args[0].equals("--memory");
         if (args.length > 0 && !useMemory) {
-            System.err.println("Usa Main sin argumentos para SQLite o con --memory para la lista en memoria.");
+            System.err.println("Run Main without arguments for SQLite, or use --memory for the in-memory catalog.");
             System.exit(2);
         }
 
