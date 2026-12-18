@@ -52,7 +52,7 @@ public class MySqlBookStore implements BookStore {
                 return cursor.next() ? Optional.of(bookFrom(cursor)) : Optional.empty();
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo leer el libro " + id + " en MySQL", e);
+            throw new IllegalStateException("Could not load book " + id + " from MySQL", e);
         }
     }
 
@@ -67,7 +67,7 @@ public class MySqlBookStore implements BookStore {
             }
             return books;
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron leer los libros en MySQL", e);
+            throw new IllegalStateException("Could not load books from MySQL", e);
         }
     }
 
@@ -91,7 +91,7 @@ public class MySqlBookStore implements BookStore {
             }
             connection.setAutoCommit(true);
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron guardar los libros en MySQL", e);
+            throw new IllegalStateException("Could not save books to MySQL", e);
         }
     }
 
@@ -134,7 +134,7 @@ public class MySqlBookStore implements BookStore {
         try {
             connection.close();
         } catch (SQLException e) {
-            throw new IOException("No se pudo cerrar la conexión MySQL", e);
+            throw new IOException("Could not close the MySQL connection", e);
         }
     }
 }

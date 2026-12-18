@@ -28,7 +28,7 @@ public class SqliteBookStore implements BookStore {
 
     public static BookStore createWith(File file) throws SQLException, FileNotFoundException {
         if (!file.isFile()) {
-            throw new FileNotFoundException("No se encuentra la base SQLite en " + file.getPath());
+            throw new FileNotFoundException("SQLite database not found at " + file.getPath());
         }
         String url = "jdbc:sqlite:" + file.toURI().toASCIIString() + "?mode=rw";
         return new SqliteBookStore(DriverManager.getConnection(url));
@@ -47,7 +47,7 @@ public class SqliteBookStore implements BookStore {
                 return cursor.next() ? Optional.of(bookFrom(cursor)) : Optional.empty();
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo leer el libro " + id + " (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not load book " + id + " (" + e.getMessage() + ")", e);
         }
     }
 
@@ -62,7 +62,7 @@ public class SqliteBookStore implements BookStore {
             }
             return books;
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron leer los libros (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not load books (" + e.getMessage() + ")", e);
         }
     }
 
@@ -86,7 +86,7 @@ public class SqliteBookStore implements BookStore {
             }
             connection.setAutoCommit(true);
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron guardar los libros (" + e.getMessage() + ")", e);
+            throw new IllegalStateException("Could not save books (" + e.getMessage() + ")", e);
         }
     }
 
@@ -125,7 +125,7 @@ public class SqliteBookStore implements BookStore {
         try {
             connection.close();
         } catch (SQLException e) {
-            throw new IOException("No se pudo cerrar la base SQLite (" + e.getMessage() + ")", e);
+            throw new IOException("Could not close the SQLite database (" + e.getMessage() + ")", e);
         }
     }
 }

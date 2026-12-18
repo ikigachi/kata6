@@ -13,7 +13,7 @@ public class Main {
         boolean useMemory = args.length > 0 && args[0].equals("--memory");
         int idIndex = useMemory ? 1 : 0;
         if (args.length > idIndex + 1) {
-            System.err.println("Uso: Main [--memory] [id]");
+            System.err.println("Usage: Main [--memory] [id]");
             System.exit(2);
             return;
         }
@@ -25,11 +25,11 @@ public class Main {
                     : SqliteBookStore.createWith(new File("db/sqlite/books.db"))) {
                 store.load(id).ifPresentOrElse(
                         System.out::println,
-                        () -> System.out.println("No se encontró un libro con ID " + id)
+                        () -> System.out.println("No book found with ID " + id)
                 );
             }
         } catch (NumberFormatException e) {
-            System.err.println("El ID del libro debe ser un número entero.");
+            System.err.println("The book ID must be an integer.");
             System.exit(2);
         } catch (IOException | SQLException | IllegalStateException e) {
             System.err.println(e.getMessage());
