@@ -177,4 +177,8 @@ SQLite database not found at db/sqlite/videogames.db
 
 ## Explanatory video
 
-Video link pending. The demo will cover the SQL script, row mapping, the `MovieStore` port, switching adapters and the missing database check in under seven minutes.
+<a href="https://youtu.be/xYohFiLjqWU"><img src="https://i.ytimg.com/vi/xYohFiLjqWU/maxresdefault.jpg" alt="Kata 6 · SQLite Persistence video" width="480"></a>
+
+[Watch the explanatory video on YouTube](https://youtu.be/xYohFiLjqWU).
+
+The demo covers the SQL script, row mapping, the `MovieStore` port, switching adapters and the missing database check in under seven minutes.
