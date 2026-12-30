@@ -5,7 +5,7 @@ List movies from SQLite, then run the same query against an in-memory catalog wi
 
 <p align="center">
   <img alt="Java 26" src="https://img.shields.io/badge/Java-26-F89820?style=flat-square">
-  <img alt="Maven build" src="https://img.shields.io/badge/Maven-build-C71A36?style=flat-square">
+  <img alt="Maven 3.9.16" src="https://img.shields.io/badge/Maven-3.9.16-C71A36?style=flat-square">
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-3-003B57?style=flat-square">
   <img alt="SQLite JDBC 3.54.1.0" src="https://img.shields.io/badge/SQLite_JDBC-3.54.1.0-1769AA?style=flat-square">
 </p>
@@ -37,7 +37,7 @@ Both adapters implement the same output port, `MovieStore`. The `--memory` flag 
 | Requirement or dependency | Version | Purpose |
 | --- | --- | --- |
 | JDK | 26 or later | Compile and run the project targeting Java 26 |
-| Maven | 3.10.0 used for verification | Resolve dependencies, compile the code and run `Main` |
+| Maven | 3.9.16 | Resolve dependencies, compile the code and run `Main` |
 | SQLite CLI (`sqlite3`) | 3.54.1 used for verification | Create the local database from the SQL script |
 | Xerial SQLite JDBC | 3.54.1.0 | Connect Java to SQLite through JDBC |
 
@@ -45,15 +45,16 @@ Maven downloads [`org.xerial:sqlite-jdbc`](pom.xml) on the first build. SQLite r
 
 ## Build and run
 
-Clone the repository and run the movie version from the project root.
+Clone the repository and run the movie version from the project root. Check that Apache Maven 3.9.16 uses JDK 26 or later. The run commands specify the Exec Maven Plugin version explicitly.
 
 ```bash
 git clone https://github.com/ikigachi/kata6.git
 cd kata6
 git switch main
+mvn --version
 sqlite3 -bail db/sqlite/movies.db ".read db/sqlite/schema.sql"
 mvn -q clean compile
-mvn -q exec:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false
+mvn -q org.codehaus.mojo:exec-maven-plugin:3.6.4:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false
 ```
 
 The [SQL script](db/sqlite/schema.sql) creates the `movies` table and inserts five rows. Running it again preserves existing rows with the same IDs. The generated database stays on your machine.
@@ -61,7 +62,7 @@ The [SQL script](db/sqlite/schema.sql) creates the `movies` table and inserts fi
 To run the in-memory version, use the same entry point with `--memory`.
 
 ```bash
-mvn -q exec:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="--memory"
+mvn -q org.codehaus.mojo:exec-maven-plugin:3.6.4:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="--memory"
 ```
 
 **IntelliJ IDEA.** Open [`pom.xml`](pom.xml) as a Maven project, select JDK 26 or later and run [`Main.java`](src/main/java/software/ulpgc/katas/Main.java) with the repository root as the working directory. Leave **Program arguments** empty for SQLite or enter `--memory` to use the in-memory catalog.
@@ -126,21 +127,21 @@ Each branch has its own `db/sqlite/schema.sql`. Switch branches before creating 
 git switch book-version
 sqlite3 -bail db/sqlite/books.db ".read db/sqlite/schema.sql"
 mvn -q clean compile
-mvn -q exec:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="3"
+mvn -q org.codehaus.mojo:exec-maven-plugin:3.6.4:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="3"
 ```
 
 ```bash
 git switch videogame-version
 sqlite3 -bail db/sqlite/videogames.db ".read db/sqlite/schema.sql"
 mvn -q clean compile
-mvn -q exec:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="2010"
+mvn -q org.codehaus.mojo:exec-maven-plugin:3.6.4:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false -Dexec.args="2010"
 ```
 
 To repeat either query in memory, use `-Dexec.args="--memory 3"` for books or `-Dexec.args="--memory 2010"` for videogames. The default book ID is `3` and the default year is `2010`.
 
 ## Verification and tests
 
-The following checks were run from clean copies of all three branches using JDK 27, Maven 3.10.0 and SQLite 3.54.1. Each database was created from its branch's SQL script. The SQLite and in-memory runs produced identical standard output for the three sample queries.
+The three sample queries were verified with Apache Maven 3.9.16 and JDK 26 using the Exec Maven Plugin 3.6.4. The original checks below used JDK 27, Maven 3.10.0 and SQLite 3.54.1. Each database was created from its branch's SQL script. The SQLite and in-memory runs produced identical standard output for the three sample queries.
 
 | Branch | Input | Observed result |
 | --- | --- | --- |
@@ -163,7 +164,7 @@ mvn -q clean compile
   backup_dir=$(mktemp -d)
   mv db/sqlite/movies.db "$backup_dir/movies.db"
   trap 'mv "$backup_dir/movies.db" db/sqlite/movies.db && rmdir "$backup_dir"' EXIT
-  mvn -q exec:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false
+  mvn -q org.codehaus.mojo:exec-maven-plugin:3.6.4:java -Dexec.mainClass=software.ulpgc.katas.Main -Dexec.cleanupDaemonThreads=false
 )
 ```
 
